@@ -1,0 +1,352 @@
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.site-header {
+  color: white;
+  background: var(--lehigh-brown);
+  box-shadow: 0 0 10px #f0f0f0;
+}
+
+/* Equal outer columns keep the title centered between the logo and profile button. */
+.brand-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+}
+
+.brand-name {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  text-align: center;
+}
+
+.site-nav {
+  background: var(--light-brown);
+}
+
+.nav-inner {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.nav-button {
+  padding: 1rem 1.25rem;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  color: var(--lehigh-brown);
+  background: transparent;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nav-button:hover {
+  background: var(--tan);
+}
+
+.nav-button[aria-current='page'] {
+  border-bottom-color: var(--lehigh-brown);
+}
+
+.page-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+.eyebrow {
+  margin-bottom: 0.75rem;
+  color: var(--lehigh-brown);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.page-description {
+  max-width: 650px;
+  margin-bottom: 2rem;
+}
+
+.content-panel {
+  padding: 2rem;
+  border: 1px solid var(--tan);
+  border-top: 4px solid var(--lehigh-brown);
+  background: var(--light-brown);
+}
+
+.site-footer {
+  padding: 1.5rem 2rem;
+  border-top: 1px solid var(--tan);
+  color: var(--lehigh-brown);
+  background: var(--light-brown);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Use less padding when the header and cards have less room. */
+@media (max-width: 600px) {
+  .brand-row {
+    gap: 0.4rem;
+    padding: 1rem;
+  }
+
+  .nav-inner {
+    padding: 0 0.5rem;
+  }
+
+  .nav-button {
+    padding: 0.85rem;
+  }
+
+  .page-content {
+    padding: 2rem 1rem;
+  }
+
+  .content-panel {
+    padding: 1.25rem;
+  }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+}
+
+.profile-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #d9d9d9;
+  color: #212529;
+  font-size: 1rem;
+}
+
+button.profile-avatar {
+  cursor: pointer;
+}
+
+button.profile-avatar:hover {
+  background: #eeeeee;
+}
+
+/* Keep the drawer within the screen width on phones. */
+.profile-drawer {
+  width: min(414px, 100vw);
+  min-height: 100%;
+  padding: 24px;
+  background: white;
+  color: #212529;
+}
+
+.profile-close {
+  display: block;
+  margin-left: auto;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: #595d65;
+  font-size: 1.75rem;
+  cursor: pointer;
+}
+
+.profile-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0 24px;
+  border-bottom: 1px solid #b5b5b5;
+}
+
+.profile-summary h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.profile-links {
+  display: grid;
+  gap: 8px;
+  padding: 24px 0;
+  border-bottom: 1px solid #b5b5b5;
+}
+
+.profile-links button {
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.profile-links button:hover {
+  background: var(--light-brown);
+}
+
+.login-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.login-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.login-form input,
+.login-form select {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 400;
+}
+
+.login-form button {
+  justify-self: start;
+  padding: 0.6rem 1.25rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--lehigh-brown);
+  color: white;
+  cursor: pointer;
+}
+
+.login-form h3 {
+  margin: 0;
+}
+
+.login-form .account-mode-button {
+  padding: 0;
+  color: var(--lehigh-brown);
+  background: transparent;
+  text-decoration: underline;
+}
+
+.brand-identity {
+  justify-self: start;
+  max-width: 100%;
+}
+
+.brand-identity:focus-visible {
+  outline-color: white;
+}
+
+.brand-logo {
+  display: block;
+  width: clamp(95px, 16vw, 185px);
+  height: auto;
+  max-width: 100%;
+}
+
+.market-card {
+  max-width: 420px;
+  padding: 1.25rem;
+  border-top: 4px solid var(--lehigh-brown);
+  border-radius: 6px;
+  background: white;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 16%);
+}
+
+.market-list {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+.reports-panel {
+  margin-top: 2rem;
+}
+
+.create-market-panel {
+  max-width: 520px;
+  margin-bottom: 2rem;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.report-table caption {
+  margin-bottom: 0.75rem;
+  text-align: left;
+}
+
+.report-table th,
+.report-table td {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--tan);
+}
+
+.market-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.market-choices legend {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.market-choices label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Stack the prediction options, stake, and submit button. */
+.market-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.stake-field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.stake-field input {
+  width: 100%;
+  max-width: 12rem;
+  padding: 0.5rem;
+  font: inherit;
+}
+
+.market-form button {
+  justify-self: start;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--lehigh-brown);
+  color: white;
+  cursor: pointer;
+}

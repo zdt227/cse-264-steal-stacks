@@ -1,0 +1,18 @@
+{
+  "name": "scraper",
+  "version": "1.0.0",
+  "description": "This folder contains all files required for the web scraping portion of the project. The scraper is located inside of scrape.js and uses cheerio and axios to parse the HTML located at the url: https://campussafety.lehigh.edu/police/crime-log. Once the page content has been parsed, it is inserted into the \"Incidents\" database table for use with the backend.",
+  "main": "scrape.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1"
+  }
+}
